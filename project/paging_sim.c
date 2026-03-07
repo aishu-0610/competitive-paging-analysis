@@ -82,3 +82,48 @@ int simulate_lru(const int requests[], int n, int k) {
     }
     return faults;
 }
+
+int simulate_opt(const int requests[], int n, int k) {
+    int frames[k];
+    bool in_memory[1000];
+    int faults = 0;
+
+    for (int i = 0; i < k; i++) frames[i] = -1;
+    for (int i = 0; i < 1000; i++) in_memory[i] = false;
+
+    for (int i = 0; i < n; i++) {
+        int page = requests[i];
+        if (in_memory[page]) continue;
+
+        faults++;
+        if (i < k) {  // initial fill
+            frames[i] = page;
+            in_memory[page] = true;
+            continue;
+        }
+
+        // find victim: farthest next use (or never)
+        int farthest = -1;
+        int victim_idx = -1;
+        for (int j = 0; j < k; j++) {
+            int next_use = INT_MAX;
+            int p = frames[j];
+            for (int f = i + 1; f < n; f++) {
+                if (requests[f] == p) {
+                    next_use = f;
+                    break;
+                }
+            }
+            if (next_use > farthest) {
+                farthest = next_use;
+                victim_idx = j;
+            }
+        }
+
+        int victim = frames[victim_idx];
+        in_memory[victim] = false;
+        frames[victim_idx] = page;
+        in_memory[page] = true;
+    }
+    return faults;
+}
