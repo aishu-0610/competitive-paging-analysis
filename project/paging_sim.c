@@ -127,3 +127,36 @@ int simulate_opt(const int requests[], int n, int k) {
     }
     return faults;
 }
+#include <stdlib.h>
+#include <time.h>
+
+int simulate_random(const int requests[], int n, int k) {
+    int frames[k];
+    bool in_memory[1000] = {false};   
+    int count = 0;
+    int faults = 0;
+
+    for (int i = 0; i < k; i++) 
+        frames[i] = -1;
+
+    for (int i = 0; i < n; i++) {
+        int page = requests[i];
+        if (in_memory[page]) 
+            continue;
+
+        faults++;
+        if (count < k) {
+            frames[count] = page;
+            in_memory[page] = true;
+            count++;
+        } 
+        else {
+            int victim_idx = rand() % k;
+            int victim = frames[victim_idx];
+            in_memory[victim] = false;
+            frames[victim_idx] = page;
+            in_memory[page] = true;
+        }
+    }
+    return faults;
+}
