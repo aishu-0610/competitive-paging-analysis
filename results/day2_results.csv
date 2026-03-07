@@ -1,0 +1,197 @@
+trace,k,algo,faults,ratio
+Belady Anomaly,3,OPT,7,1.00
+Belady Anomaly,3,FIFO,9,1.29
+Belady Anomaly,3,LRU,10,1.43
+Belady Anomaly,3,RAND,8.9,1.27
+Belady Anomaly,4,OPT,6,1.00
+Belady Anomaly,4,FIFO,10,1.67
+Belady Anomaly,4,LRU,8,1.33
+Belady Anomaly,4,RAND,6.9,1.14
+Belady Anomaly,5,OPT,5,1.00
+Belady Anomaly,5,FIFO,5,1.00
+Belady Anomaly,5,LRU,5,1.00
+Belady Anomaly,5,RAND,5.0,1.00
+Belady Anomaly,8,OPT,5,1.00
+Belady Anomaly,8,FIFO,5,1.00
+Belady Anomaly,8,LRU,5,1.00
+Belady Anomaly,8,RAND,5.0,1.00
+Belady Anomaly,10,OPT,5,1.00
+Belady Anomaly,10,FIFO,5,1.00
+Belady Anomaly,10,LRU,5,1.00
+Belady Anomaly,10,RAND,5.0,1.00
+Belady Anomaly,12,OPT,5,1.00
+Belady Anomaly,12,FIFO,5,1.00
+Belady Anomaly,12,LRU,5,1.00
+Belady Anomaly,12,RAND,5.0,1.00
+Belady Anomaly,16,OPT,5,1.00
+Belady Anomaly,16,FIFO,5,1.00
+Belady Anomaly,16,LRU,5,1.00
+Belady Anomaly,16,RAND,5.0,1.00
+Long Classic,3,OPT,9,1.00
+Long Classic,3,FIFO,15,1.67
+Long Classic,3,LRU,12,1.33
+Long Classic,3,RAND,13.4,1.49
+Long Classic,4,OPT,8,1.00
+Long Classic,4,FIFO,10,1.25
+Long Classic,4,LRU,8,1.00
+Long Classic,4,RAND,10.9,1.36
+Long Classic,5,OPT,7,1.00
+Long Classic,5,FIFO,9,1.29
+Long Classic,5,LRU,7,1.00
+Long Classic,5,RAND,8.4,1.20
+Long Classic,8,OPT,6,1.00
+Long Classic,8,FIFO,6,1.00
+Long Classic,8,LRU,6,1.00
+Long Classic,8,RAND,6.0,1.00
+Long Classic,10,OPT,6,1.00
+Long Classic,10,FIFO,6,1.00
+Long Classic,10,LRU,6,1.00
+Long Classic,10,RAND,6.0,1.00
+Long Classic,12,OPT,6,1.00
+Long Classic,12,FIFO,6,1.00
+Long Classic,12,LRU,6,1.00
+Long Classic,12,RAND,6.0,1.00
+Long Classic,16,OPT,6,1.00
+Long Classic,16,FIFO,6,1.00
+Long Classic,16,LRU,6,1.00
+Long Classic,16,RAND,6.0,1.00
+LRU Bad,3,OPT,14,1.00
+LRU Bad,3,FIFO,18,1.29
+LRU Bad,3,LRU,18,1.29
+LRU Bad,3,RAND,17.7,1.26
+LRU Bad,4,OPT,12,1.00
+LRU Bad,4,FIFO,14,1.17
+LRU Bad,4,LRU,14,1.17
+LRU Bad,4,RAND,15.1,1.26
+LRU Bad,5,OPT,12,1.00
+LRU Bad,5,FIFO,14,1.17
+LRU Bad,5,LRU,14,1.17
+LRU Bad,5,RAND,14.7,1.23
+LRU Bad,8,OPT,12,1.00
+LRU Bad,8,FIFO,14,1.17
+LRU Bad,8,LRU,14,1.17
+LRU Bad,8,RAND,12.8,1.07
+LRU Bad,10,OPT,12,1.00
+LRU Bad,10,FIFO,12,1.00
+LRU Bad,10,LRU,12,1.00
+LRU Bad,10,RAND,12.1,1.01
+LRU Bad,12,OPT,12,1.00
+LRU Bad,12,FIFO,12,1.00
+LRU Bad,12,LRU,12,1.00
+LRU Bad,12,RAND,12.0,1.00
+LRU Bad,16,OPT,12,1.00
+LRU Bad,16,FIFO,12,1.00
+LRU Bad,16,LRU,12,1.00
+LRU Bad,16,RAND,12.0,1.00
+Zipf-like,3,OPT,9,1.00
+Zipf-like,3,FIFO,15,1.67
+Zipf-like,3,LRU,11,1.22
+Zipf-like,3,RAND,13.4,1.49
+Zipf-like,4,OPT,8,1.00
+Zipf-like,4,FIFO,12,1.50
+Zipf-like,4,LRU,9,1.12
+Zipf-like,4,RAND,10.6,1.32
+Zipf-like,5,OPT,7,1.00
+Zipf-like,5,FIFO,9,1.29
+Zipf-like,5,LRU,8,1.14
+Zipf-like,5,RAND,8.5,1.21
+Zipf-like,8,OPT,7,1.00
+Zipf-like,8,FIFO,7,1.00
+Zipf-like,8,LRU,7,1.00
+Zipf-like,8,RAND,7.0,1.00
+Zipf-like,10,OPT,7,1.00
+Zipf-like,10,FIFO,7,1.00
+Zipf-like,10,LRU,7,1.00
+Zipf-like,10,RAND,7.0,1.00
+Zipf-like,12,OPT,7,1.00
+Zipf-like,12,FIFO,7,1.00
+Zipf-like,12,LRU,7,1.00
+Zipf-like,12,RAND,7.0,1.00
+Zipf-like,16,OPT,7,1.00
+Zipf-like,16,FIFO,7,1.00
+Zipf-like,16,LRU,7,1.00
+Zipf-like,16,RAND,7.0,1.00
+Looping Local,3,OPT,5,1.00
+Looping Local,3,FIFO,8,1.60
+Looping Local,3,LRU,7,1.40
+Looping Local,3,RAND,6.0,1.20
+Looping Local,4,OPT,4,1.00
+Looping Local,4,FIFO,4,1.00
+Looping Local,4,LRU,4,1.00
+Looping Local,4,RAND,4.0,1.00
+Looping Local,5,OPT,4,1.00
+Looping Local,5,FIFO,4,1.00
+Looping Local,5,LRU,4,1.00
+Looping Local,5,RAND,4.0,1.00
+Looping Local,8,OPT,4,1.00
+Looping Local,8,FIFO,4,1.00
+Looping Local,8,LRU,4,1.00
+Looping Local,8,RAND,4.0,1.00
+Looping Local,10,OPT,4,1.00
+Looping Local,10,FIFO,4,1.00
+Looping Local,10,LRU,4,1.00
+Looping Local,10,RAND,4.0,1.00
+Looping Local,12,OPT,4,1.00
+Looping Local,12,FIFO,4,1.00
+Looping Local,12,LRU,4,1.00
+Looping Local,12,RAND,4.0,1.00
+Looping Local,16,OPT,4,1.00
+Looping Local,16,FIFO,4,1.00
+Looping Local,16,LRU,4,1.00
+Looping Local,16,RAND,4.0,1.00
+FIFO Good,3,OPT,6,1.00
+FIFO Good,3,FIFO,6,1.00
+FIFO Good,3,LRU,6,1.00
+FIFO Good,3,RAND,7.7,1.28
+FIFO Good,4,OPT,6,1.00
+FIFO Good,4,FIFO,6,1.00
+FIFO Good,4,LRU,6,1.00
+FIFO Good,4,RAND,7.2,1.19
+FIFO Good,5,OPT,6,1.00
+FIFO Good,5,FIFO,6,1.00
+FIFO Good,5,LRU,6,1.00
+FIFO Good,5,RAND,6.6,1.11
+FIFO Good,8,OPT,6,1.00
+FIFO Good,8,FIFO,6,1.00
+FIFO Good,8,LRU,6,1.00
+FIFO Good,8,RAND,6.0,1.00
+FIFO Good,10,OPT,6,1.00
+FIFO Good,10,FIFO,6,1.00
+FIFO Good,10,LRU,6,1.00
+FIFO Good,10,RAND,6.0,1.00
+FIFO Good,12,OPT,6,1.00
+FIFO Good,12,FIFO,6,1.00
+FIFO Good,12,LRU,6,1.00
+FIFO Good,12,RAND,6.0,1.00
+FIFO Good,16,OPT,6,1.00
+FIFO Good,16,FIFO,6,1.00
+FIFO Good,16,LRU,6,1.00
+FIFO Good,16,RAND,6.0,1.00
+Mixed Workload,3,OPT,13,1.00
+Mixed Workload,3,FIFO,15,1.15
+Mixed Workload,3,LRU,15,1.15
+Mixed Workload,3,RAND,15.3,1.18
+Mixed Workload,4,OPT,12,1.00
+Mixed Workload,4,FIFO,15,1.25
+Mixed Workload,4,LRU,15,1.25
+Mixed Workload,4,RAND,14.1,1.18
+Mixed Workload,5,OPT,11,1.00
+Mixed Workload,5,FIFO,13,1.18
+Mixed Workload,5,LRU,11,1.00
+Mixed Workload,5,RAND,12.7,1.15
+Mixed Workload,8,OPT,10,1.00
+Mixed Workload,8,FIFO,10,1.00
+Mixed Workload,8,LRU,10,1.00
+Mixed Workload,8,RAND,10.1,1.01
+Mixed Workload,10,OPT,10,1.00
+Mixed Workload,10,FIFO,10,1.00
+Mixed Workload,10,LRU,10,1.00
+Mixed Workload,10,RAND,10.0,1.00
+Mixed Workload,12,OPT,10,1.00
+Mixed Workload,12,FIFO,10,1.00
+Mixed Workload,12,LRU,10,1.00
+Mixed Workload,12,RAND,10.0,1.00
+Mixed Workload,16,OPT,10,1.00
+Mixed Workload,16,FIFO,10,1.00
+Mixed Workload,16,LRU,10,1.00
+Mixed Workload,16,RAND,10.0,1.00

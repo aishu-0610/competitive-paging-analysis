@@ -6,10 +6,15 @@
 int main() {
     srand(time(NULL));
 
+    
     struct { const char* name; const char* filename; } traces[] = {
-        {"Belady short", "traces/belady.txt"},
-        {"Long classic", "traces/long.txt"},
-        // add more
+    {"Belady Anomaly",      "traces/belady_anomaly.txt"},
+    {"Long Classic",        "traces/long-classic.txt"},
+    {"LRU Bad",             "traces/lru-bad.txt"},
+    {"Zipf-like",           "traces/zipf-like.txt"},
+    {"Looping Local",       "traces/looping-local.txt"},
+    {"FIFO Good",           "traces/fifo-good.txt"},
+    {"Mixed Workload",      "traces/mixed-workload.txt"},
     };
     int num_traces = sizeof(traces)/sizeof(traces[0]);
 

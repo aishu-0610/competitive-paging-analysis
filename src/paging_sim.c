@@ -165,3 +165,49 @@ int simulate_random(const int requests[], int n, int k) {
     return faults;
 }
 
+int* load_trace(const char* filename, int* n) {
+    FILE* fp = fopen(filename, "r");
+    if (!fp) {
+        fprintf(stderr, "Error: Cannot open trace file '%s'\n", filename);
+        *n = 0;
+        return NULL;
+    }
+
+    int capacity = 512;
+    int* trace = malloc(capacity * sizeof(int));
+    if (!trace) {
+        fclose(fp);
+        *n = 0;
+        return NULL;
+    }
+
+    *n = 0;
+    int page;
+    while (fscanf(fp, "%d", &page) == 1) {
+        if (*n >= capacity) {
+            capacity *= 2;
+            int* new_trace = realloc(trace, capacity * sizeof(int));
+            if (!new_trace) {
+                free(trace);
+                fclose(fp);
+                *n = 0;
+                return NULL;
+            }
+            trace = new_trace;
+        }
+        trace[(*n)++] = page;
+    }
+
+    fclose(fp);
+
+    if (*n == 0) {
+        free(trace);
+        return NULL;
+    }
+
+    return trace;
+}
+
+void free_trace(int* trace) {
+    if (trace) free(trace);
+}
