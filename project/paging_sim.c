@@ -19,8 +19,8 @@ int simulate_fifo(const int requests[], int n, int k) {
             frames[count] = page;
             in_memory[page] = true;
             count++;
-        } else {
-            // replace oldest (front)
+        } 
+        else {
             int victim = frames[front];
             in_memory[victim] = false;
             frames[front] = page;
@@ -41,7 +41,8 @@ int simulate_lru(const int requests[], int n, int k) {
         frames[i] = -1;
         last_used[i] = -1;
     }
-    for (int i = 0; i < 1000; i++) in_memory[i] = false;
+    for (int i = 0; i < 1000; i++) 
+        in_memory[i] = false;
 
     for (int i = 0; i < n; i++) {
         int page = requests[i];
@@ -62,7 +63,8 @@ int simulate_lru(const int requests[], int n, int k) {
             frames[time-1] = page;
             last_used[time-1] = time;
             in_memory[page] = true;
-        } else {
+        } 
+        else {
             int min_time = INT_MAX;
             int victim_idx = -1;
             for (int j = 0; j < k; j++) {
