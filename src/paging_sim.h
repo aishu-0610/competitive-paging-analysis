@@ -5,6 +5,7 @@
 #include <stdbool.h>
 #include <limits.h>
 #include <stdlib.h>
+#include <time.h>
 
 int simulate_fifo(const int requests[], int n, int k);
 int simulate_lru(const int requests[], int n, int k);
