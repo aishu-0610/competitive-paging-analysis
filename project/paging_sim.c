@@ -127,8 +127,6 @@ int simulate_opt(const int requests[], int n, int k) {
     }
     return faults;
 }
-#include <stdlib.h>
-#include <time.h>
 
 int simulate_random(const int requests[], int n, int k) {
     int frames[k];
