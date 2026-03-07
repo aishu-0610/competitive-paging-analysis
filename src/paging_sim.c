@@ -1,3 +1,9 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <stdbool.h>
+#include <limits.h>
+#include <time.h>
+#include "paging_sim.h"
 int simulate_fifo(const int requests[], int n, int k) {
     int frames[k];          
     bool in_memory[1000];   
@@ -158,3 +164,4 @@ int simulate_random(const int requests[], int n, int k) {
     }
     return faults;
 }
+
