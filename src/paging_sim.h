@@ -11,4 +11,7 @@ int simulate_lru(const int requests[], int n, int k);
 int simulate_opt(const int requests[], int n, int k);
 int simulate_random(const int requests[], int n, int k);
 
+int* load_trace(const char* filename, int* n_requests);
+void free_trace(int* trace);
+
 #endif

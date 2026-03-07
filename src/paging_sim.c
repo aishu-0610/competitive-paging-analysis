@@ -1,3 +1,11 @@
+#include <stdio.h>
+#include <stdlib.h>      // for rand(), malloc(), free(), etc.
+#include <stdbool.h>     // ← ADD THIS for bool, true, false
+#include <limits.h>      // ← ADD THIS for INT_MAX
+#include <time.h>        // for time() in srand() (if used)
+
+#include "paging_sim.h"
+
 int simulate_fifo(const int requests[], int n, int k) {
     int frames[k];          
     bool in_memory[1000];   
