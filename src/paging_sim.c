@@ -134,6 +134,65 @@ int simulate_opt(const int requests[], int n, int k) {
     return faults;
 }
 
+int simulate_lru_random_tie(const int requests[], int n, int k) {
+    int frames[k];
+    int last_used[k];
+    bool in_memory[4096] = {false};
+    int time = 0;
+    int faults = 0;
+
+    for (int i = 0; i < k; i++) {
+        frames[i] = -1;
+        last_used[i] = -1;
+    }
+
+    for (int i = 0; i < n; i++) {
+        int page = requests[i];
+        time++;
+
+        if (in_memory[page]) {
+            for (int j = 0; j < k; j++) {
+                if (frames[j] == page) {
+                    last_used[j] = time;
+                    break;
+                }
+            }
+            continue;
+        }
+
+        faults++;
+        if (time <= k) {
+            frames[time-1] = page;
+            last_used[time-1] = time;
+            in_memory[page] = true;
+        } else {
+            // Find min timestamp, but if ties → pick random among them
+            int min_time = INT_MAX;
+            int candidates[ k ];
+            int cand_count = 0;
+
+            for (int j = 0; j < k; j++) {
+                if (last_used[j] < min_time) {
+                    min_time = last_used[j];
+                    cand_count = 0;
+                    candidates[cand_count++] = j;
+                } else if (last_used[j] == min_time) {
+                    candidates[cand_count++] = j;
+                }
+            }
+
+            // Random among candidates
+            int chosen_idx = candidates[ rand() % cand_count ];
+            int victim = frames[chosen_idx];
+            in_memory[victim] = false;
+            frames[chosen_idx] = page;
+            last_used[chosen_idx] = time;
+            in_memory[page] = true;
+        }
+    }
+    return faults;
+}
+
 int simulate_random(const int requests[], int n, int k) {
     int frames[k];
     bool in_memory[1000] = {false};   
