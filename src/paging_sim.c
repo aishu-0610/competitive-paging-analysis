@@ -6,7 +6,7 @@
 #include "paging_sim.h"
 int simulate_fifo(const int requests[], int n, int k) {
     int frames[k];          
-    bool in_memory[1000];   
+    bool in_memory[4096] = {false};   
     int front = 0, count = 0;  
     int faults = 0;
 
