@@ -42,7 +42,9 @@ int main() {
                 rand_sum += simulate_random(req, n, k);
             }
             double rand_avg = rand_sum / runs;
-
+            int enhanced = simulate_lru_random_tie(req, n, k);
+            
+            printf("%s,%d,ENHANCED,%d,%.2f\n", traces[t].name, k, enhanced, (double)enhanced / opt);    
             printf("%s,%d,OPT,%d,1.00\n", traces[t].name, k, opt);
             printf("%s,%d,FIFO,%d,%.2f\n", traces[t].name, k, fifo, (double)fifo / opt);
             printf("%s,%d,LRU,%d,%.2f\n", traces[t].name, k, lru, (double)lru / opt);
