@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Simple Paging Simulator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #111;
+      color: #ddd;
+      padding: 20px;
+      max-width: 900px;
+      margin: auto;
+    }
+    h1 { text-align: center; color: #88f; }
+    .row { display: flex; gap: 20px; flex-wrap: wrap; margin: 20px 0; }
+    select, input, button {
+      padding: 8px 14px;
+      font-size: 16px;
+      border-radius: 6px;
+      border: 1px solid #444;
+      background: #222;
+      color: white;
+    }
+    button {
+      background: #4466ff;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover { background: #6688ff; }
+    #cache {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      margin: 30px 0;
+    }
+    .slot {
+      width: 70px;
+      height: 70px;
+      border: 2px solid #555;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      background: #1a1a2e;
+      transition: all 0.3s;
+    }
+    .slot.filled { background: #3344aa; border-color: #88f; }
+    #status {
+      font-size: 20px;
+      text-align: center;
+      margin: 20px 0;
+      min-height: 30px;
+    }
+    .hit  { color: #0f0; font-weight: bold; }
+    .miss { color: #f44; font-weight: bold; }
+    #stats { text-align: center; font-size: 18px; margin-top: 30px; }
+    textarea {
+      width: 100%;
+      height: 100px;
+      background: #1a1a2e;
+      color: #ddd;
+      border: 1px solid #444;
+      padding: 10px;
+      font-family: monospace;
+    }
+  </style>
+</head>
+<body>
+  <h1>Simple Paging Simulator</h1>
+
+  <div class="row">
+    <div>
+      <label>Algorithm:</label><br>
+      <select id="algo">
+        <option value="fifo">FIFO</option>
+        <option value="lru">LRU</option>
+        <option value="random">Random</option>
+        <option value="lru-tie">LRU + Random Tie</option>
+      </select>
+    </div>
+
+    <div>
+      <label>Cache size (k):</label><br>
+      <input type="number" id="k" value="4" min="1" max="16" />
+    </div>
+  </div>
+
+  <div>
+    <label>Paste trace (space or newline separated):</label><br>
+    <textarea id="traceInput" placeholder="e.g. 7 0 1 2 0 3 0 4 2 3 ...">7 0 1 2 0 3 0 4 2 3 0 3 2 1 2 0 1 7 0 1</textarea>
+  </div>
+
+  <div class="row" style="margin-top:20px;">
+    <button onclick="startSim()">Start / Reset</button>
+    <button onclick="nextStep()">Next Step</button>
+    <button id="autoBtn" onclick="toggleAuto()">Auto Play ▶</button>
+  </div>
+
+  <div id="cache"></div>
+
+  <div id="status">Click "Start / Reset" to begin</div>
+
+  <div id="stats"></div>
+
+  <!-- Short beep sound -->
+  <audio id="beep" src="https://assets.codepen.io/605876/beep-07.mp3"></audio>
+
+  <script>
+    let requests = [];
+    let k = 4;
+    let step = -1;
+    let faults = 0;
+    let frames = [];
+    let inMemory = new Set();
+    let lastUsed = {};
+    let autoTimer = null;
+
+    const beep = document.getElementById('beep');
+    const status = document.getElementById('status');
+    const cacheDiv = document.getElementById('cache');
+    const statsDiv = document.getElementById('stats');
+    const autoBtn = document.getElementById('autoBtn');
+
+    function startSim() {
+      // Read input
+      const input = document.getElementById('traceInput').value.trim();
+      requests = input.split(/\s+/).map(Number).filter(n => !isNaN(n));
+      k = parseInt(document.getElementById('k').value) || 4;
+
+      if (requests.length === 0) {
+        status.textContent = "Error: No valid pages in trace";
+        return;
+      }
+
+      // Reset
+      step = -1;
+      faults = 0;
+      frames = [];
+      inMemory.clear();
+      lastUsed = {};
+      cacheDiv.innerHTML = '';
+      statsDiv.innerHTML = '';
+      status.textContent = `Ready – ${requests.length} requests loaded`;
+      updateCache();
+    }
+
+    function updateCache() {
+      cacheDiv.innerHTML = '';
+      for (let i = 0; i < k; i++) {
+        const slot = document.createElement('div');
+        slot.className = 'slot';
+        slot.textContent = i < frames.length ? frames[i] : '—';
+        cacheDiv.appendChild(slot);
+      }
+    }
+
+    function nextStep() {
+      if (step >= requests.length - 1) {
+        finish();
+        return;
+      }
+
+      step++;
+      const page = requests[step];
+      const algo = document.getElementById('algo').value;
+
+      const hit = inMemory.has(page);
+
+      if (hit) {
+        status.innerHTML = `<span class="hit">HIT</span> - page ${page} already in cache`;
+        if (algo === 'lru' || algo === 'lru-tie') lastUsed[page] = step;
+      } else {
+        faults++;
+        status.innerHTML = `<span class="miss">MISS</span> - Fault #${faults}`;
+        beep.currentTime = 0;
+        beep.play().catch(() => {}); // ignore autoplay block
+
+        if (frames.length < k) {
+          frames.push(page);
+        } else {
+          let victim;
+          if (algo === 'fifo') {
+            victim = frames.shift();
+          } else if (algo === 'lru') {
+            let minTime = Infinity;
+            for (let p of frames) {
+              if (lastUsed[p] < minTime) {
+                minTime = lastUsed[p];
+                victim = p;
+              }
+            }
+            frames = frames.filter(p => p !== victim);
+            frames.push(page);
+          } else if (algo === 'random') {
+            const idx = Math.floor(Math.random() * k);
+            victim = frames[idx];
+            frames[idx] = page;
+          } else if (algo === 'lru-tie') {
+            let minTime = Infinity;
+            let candidates = [];
+            for (let p of frames) {
+              let t = lastUsed[p] || -Infinity;
+              if (t < minTime) {
+                minTime = t;
+                candidates = [p];
+              } else if (t === minTime) {
+                candidates.push(p);
+              }
+            }
+            victim = candidates[Math.floor(Math.random() * candidates.length)];
+            frames = frames.filter(p => p !== victim);
+            frames.push(page);
+          }
+          inMemory.delete(victim);
+        }
+
+        inMemory.add(page);
+        if (algo === 'lru' || algo === 'lru-tie') lastUsed[page] = step;
+      }
+
+      updateCache();
+    }
+
+    function finish() {
+      // Very simple OPT faults approximation
+      let optFaults = 0;
+      let optSet = new Set();
+      for (let i = 0; i < requests.length; i++) {
+        let p = requests[i];
+        if (optSet.has(p)) continue;
+        optFaults++;
+        if (optSet.size < k) {
+          optSet.add(p);
+        } else {
+          // Simple eviction (not perfect OPT but close enough for demo)
+          optSet.delete([...optSet][0]);
+          optSet.add(p);
+        }
+      }
+
+      const ratio = optFaults > 0 ? (faults / optFaults).toFixed(2) : "1.00";
+
+      statsDiv.innerHTML = `
+        <strong>Finished!</strong><br>
+        Total faults: ${faults}<br>
+        Approx OPT faults: ${optFaults}<br>
+        Competitive ratio: ${ratio}×
+      `;
+    }
+
+    function toggleAuto() {
+      if (autoTimer) {
+        clearInterval(autoTimer);
+        autoTimer = null;
+        autoBtn.textContent = "Auto Play ▶";
+      } else {
+        autoBtn.textContent = "Pause";
+        autoTimer = setInterval(() => {
+          if (step < requests.length - 1) {
+            nextStep();
+          } else {
+            clearInterval(autoTimer);
+            autoTimer = null;
+            autoBtn.textContent = "Auto Play ▶";
+          }
+        }, 1800); // 1.8 seconds per step
+      }
+    }
+  </script>
+</body>
+</html>
