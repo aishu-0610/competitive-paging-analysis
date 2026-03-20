@@ -88,9 +88,7 @@
 
   <div>
     <label>Paste trace (space or newline separated):</label><br>
-    <textarea id="traceInput" placeholder="e.g. 7 0 1 2 0 3 0 4 2 3 ...">
-7 0 1 2 0 3 0 4 2 3 0 3 2 1 2 0 1 7 0 1
-    </textarea>
+    <textarea id="traceInput">7 0 1 2 0 3 0 4 2 3 0 3 2 1 2 0 1 7 0 1</textarea>
   </div>
 
   <div class="row" style="margin-top:20px;">
@@ -103,7 +101,6 @@
   <div id="status">Click "Start / Reset" to begin</div>
   <div id="stats"></div>
 
-  <!-- Short beep sound -->
   <audio id="beep" src="https://assets.codepen.io/605876/beep-07.mp3"></audio>
 
   <script>
@@ -132,16 +129,14 @@
         return;
       }
 
-      // Reset everything
       step = -1;
       faults = 0;
       frames = [];
       inMemory.clear();
       lastUsed = {};
-      cacheDiv.innerHTML = '';
+      updateCache();
       statsDiv.innerHTML = '';
       status.textContent = `Ready – ${requests.length} requests loaded`;
-      updateCache();
     }
 
     function updateCache() {
@@ -184,42 +179,40 @@
         let victim = null;
 
         if (frames.length < k) {
-          // Just add when there's space
           frames.push(page);
         } else {
-          // Replacement needed
+          // Cache full → replace
           if (algo === 'fifo') {
             victim = frames.shift();
-          } else if (algo === 'lru' || algo === 'lru-tie') {
-            let minTime = Infinity;
-            let candidates = [];
-            for (let p of frames) {
-              let t = lastUsed[p] ?? -Infinity;
-              if (t < minTime) {
-                minTime = t;
-                candidates = [p];
-              } else if (t === minTime) {
-                candidates.push(p);
-              }
-            }
-            if (algo === 'lru') {
-              victim = candidates[0]; // oldest
-            } else {
-              victim = candidates[Math.floor(Math.random() * candidates.length)];
-            }
-            frames = frames.filter(p => p !== victim);
+            frames.push(page);
           } else if (algo === 'random') {
             const idx = Math.floor(Math.random() * frames.length);
             victim = frames[idx];
-            frames[idx] = page; // replace in place
+            frames[idx] = page;
+          } else {
+            // LRU or LRU-tie
+            let minTime = Infinity;
+            let candidates = [];
+
+            for (let p of frames) {
+              const time = lastUsed[p] ?? -999999;
+              if (time < minTime) {
+                minTime = time;
+                candidates = [p];
+              } else if (time === minTime) {
+                candidates.push(p);
+              }
+            }
+
+            victim = (algo === 'lru')
+              ? candidates[0]
+              : candidates[Math.floor(Math.random() * candidates.length)];
+
+            frames = frames.filter(p => p !== victim);
+            frames.push(page);
           }
 
           inMemory.delete(victim);
-
-          // Add new page (except for random which already replaced in place)
-          if (algo !== 'random') {
-            frames.push(page);
-          }
         }
 
         inMemory.add(page);
@@ -232,27 +225,9 @@
     }
 
     function finish() {
-      // Very rough OPT approximation (not true Belady's OPT)
-      let optFaults = 0;
-      let optSet = new Set();
-      for (let i = 0; i < requests.length; i++) {
-        let p = requests[i];
-        if (optSet.has(p)) continue;
-        optFaults++;
-        if (optSet.size < k) {
-          optSet.add(p);
-        } else {
-          optSet.delete([...optSet][0]);
-          optSet.add(p);
-        }
-      }
-
-      const ratio = optFaults > 0 ? (faults / optFaults).toFixed(2) : "1.00";
       statsDiv.innerHTML = `
-        <strong>Finished!</strong><br>
-        Total page faults: ${faults}<br>
-        Approx OPT faults: ${optFaults}<br>
-        Ratio (lower is better): ${ratio}
+        <strong>Simulation finished!</strong><br>
+        Total page faults: ${faults}
       `;
     }
 
@@ -272,7 +247,7 @@
             autoBtn.textContent = "Auto Play ▶";
             finish();
           }
-        }, 1800);
+        }, 1500);
       }
     }
   </script>
