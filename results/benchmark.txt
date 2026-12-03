@@ -1,0 +1,7 @@
+algo  requests      k    naive (s)     fast (s)    speedup
+LRU    1000000     64        0.086        0.003        25x same faults
+LRU    1000000    256        0.246        0.005        48x same faults
+LRU    1000000    512        0.331        0.005        63x same faults
+OPT    1000000     64        5.286        0.020       266x same faults
+OPT    1000000    256       19.983        0.030       666x same faults
+OPT    1000000    512       40.171        0.035      1141x same faults

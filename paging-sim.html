@@ -77,7 +77,6 @@
         <option value="fifo">FIFO</option>
         <option value="lru">LRU</option>
         <option value="random">Random</option>
-        <option value="lru-tie">LRU + Random Tie</option>
       </select>
     </div>
     <div>
@@ -167,7 +166,7 @@
 
       if (hit) {
         status.innerHTML = `<span class="hit">HIT</span> - page ${page} already in cache`;
-        if (algo === 'lru' || algo === 'lru-tie') {
+        if (algo === 'lru') {
           lastUsed[page] = step;
         }
       } else {
@@ -190,7 +189,7 @@
             victim = frames[idx];
             frames[idx] = page;
           } else {
-            // LRU or LRU-tie
+            // LRU
             let minTime = Infinity;
             let candidates = [];
 
@@ -216,7 +215,7 @@
         }
 
         inMemory.add(page);
-        if (algo === 'lru' || algo === 'lru-tie') {
+        if (algo === 'lru') {
           lastUsed[page] = step;
         }
       }
