@@ -1,0 +1,5 @@
+sim
+test_paging
+bench_paging
+*.o
+.DS_Store
